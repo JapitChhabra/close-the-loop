@@ -1,0 +1,812 @@
+{
+  "total_returning_pairs": 23,
+  "evidence": [
+    {
+      "issue_number": "22605",
+      "user_id": "56412611",
+      "username": "aantti",
+      "before_comments": [
+        {
+          "comment_id": 3517599182,
+          "user_login": "aantti",
+          "user_id": "56412611",
+          "body": "I agree. Will address.",
+          "created_at": "2025-11-11T15:59:58Z",
+          "url": "https://github.com/supabase/supabase/issues/22605#issuecomment-3517599182"
+        }
+      ],
+      "after_comments": [
+        {
+          "comment_id": 3665034139,
+          "user_login": "aantti",
+          "user_id": "56412611",
+          "body": "As a heads up - I've added a variant of @singh-inder's script (with attribution and notes in the comments) here: https://github.com/supabase/supabase/blob/master/docker/utils/db-passwd.sh\n\nI decided to use a simpler script as compared to some ideas above to be easier digestable for most users.\n\nMany thanks to @IcedTea2K @jpampa-dev @AvantaSolutions @encima, and @singh-inder for the analysis and solutions above. Appreciate everyone else's time here equally very much.\n\nThis will probably require some iterations going forward, and feedback is welcome. For new issues, consider creating separate issues in this repository.\n\n\ud83d\udd96\ud83d\ude4f\ud83e\udd1d",
+          "created_at": "2025-12-17T12:02:34Z",
+          "url": "https://github.com/supabase/supabase/issues/22605#issuecomment-3665034139"
+        }
+      ]
+    },
+    {
+      "issue_number": "40480",
+      "user_id": "85822513",
+      "username": "singh-inder",
+      "before_comments": [
+        {
+          "comment_id": 3534780001,
+          "user_login": "singh-inder",
+          "user_id": "85822513",
+          "body": "When clicking **Generate and download types**, frontend expects the API to return a response shaped like `{types:\"<DATA>\"}`:\n\n<img width=\"1121\" height=\"318\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/648141a7-cc0e-419d-8264-be9aeecc661f\" />\n\nhttps://github.com/supabase/supabase/blob/4b2fb65a67942f00e9f62a37fe387a529c87fe45/apps/studio/components/interfaces/Docs/GeneratingTypes.tsx#L26-L29\n\nHowever, in self-hosted/local studio, the API route returns a string. Therefore in the code `res.types` is undefined and downloaded file contains \"undefined\"",
+          "created_at": "2025-11-14T21:56:34Z",
+          "url": "https://github.com/supabase/supabase/issues/40480#issuecomment-3534780001"
+        }
+      ],
+      "after_comments": [
+        {
+          "comment_id": 3651137736,
+          "user_login": "singh-inder",
+          "user_id": "85822513",
+          "body": "@stressatoo Hi, you can also use supabase cli for the time being\n\n\n```bash\nnpx supabase gen types --db-url postgres://postgres.your-tenant-id:your_password@localhost:5432/postgres > types.ts\n```\n\n`your-tenant-id` inside the url comes from `POOLER_TENANT_ID` env variable present inside `.env` file. By default its set to `POOLER_TENANT_ID=your-tenant-id`",
+          "created_at": "2025-12-14T14:13:02Z",
+          "url": "https://github.com/supabase/supabase/issues/40480#issuecomment-3651137736"
+        }
+      ]
+    },
+    {
+      "issue_number": "40487",
+      "user_id": "105971119",
+      "username": "kallebysantos",
+      "before_comments": [
+        {
+          "comment_id": 3592026108,
+          "user_login": "kallebysantos",
+          "user_id": "105971119",
+          "body": "Hi @dsndf \ud83d\udc9a\nGreat diagram!!\n\ncc @laktek ",
+          "created_at": "2025-11-29T23:38:19Z",
+          "url": "https://github.com/supabase/supabase/issues/40487#issuecomment-3592026108"
+        }
+      ],
+      "after_comments": [
+        {
+          "comment_id": 3717916044,
+          "user_login": "kallebysantos",
+          "user_id": "105971119",
+          "body": "Hey there \ud83d\udc9a\nWe did recently update docs with the new recommendations for [securing edge functions](https://supabase.com/docs/guides/functions/auth)",
+          "created_at": "2026-01-07T09:02:32Z",
+          "url": "https://github.com/supabase/supabase/issues/40487#issuecomment-3717916044"
+        }
+      ]
+    },
+    {
+      "issue_number": "40613",
+      "user_id": "44656907",
+      "username": "Rodriguespn",
+      "before_comments": [
+        {
+          "comment_id": 3589167290,
+          "user_login": "Rodriguespn",
+          "user_id": "44656907",
+          "body": "`/mcp auth supabase` doesn't seem to be working\r\n\r\n```bash\r\n> /mcp auth supabase                                                            \r\n                                                                                \r\n                                                                                \r\n\u2139 Starting OAuth authentication for MCP server 'supabase'...                    \r\n\u2715 Failed to authenticate with MCP server 'supabase': Failed to discover OAuth  \u2588\r\n  configuration from MCP server\r\n```",
+          "created_at": "2025-11-28T12:32:48Z",
+          "url": "https://github.com/supabase/supabase/pull/40613#issuecomment-3589167290"
+        },
+        {
+          "comment_id": 3589181097,
+          "user_login": "Rodriguespn",
+          "user_id": "44656907",
+          "body": "Also, the Supabase Gemini CLI extension is not available yet but we can already connect to Supabase MCP server through Gemini CLI by running \r\n\r\n```bash\r\ngemini mcp add -t http supabase https://mcp.supabase.com/\r\n```\r\n\r\nOnce this [PR](https://github.com/supabase-community/supabase-mcp/pull/176) is merged, users can also configure Supabase MCP server through Gemini CLI extensions by running \r\n\r\n```bash\r\ngemini extensions install https://github.com/supabase-community/supabase-mcp\r\n```\r\n\r\n",
+          "created_at": "2025-11-28T12:36:19Z",
+          "url": "https://github.com/supabase/supabase/pull/40613#issuecomment-3589181097"
+        }
+      ],
+      "after_comments": [
+        {
+          "comment_id": 3655621188,
+          "user_login": "Rodriguespn",
+          "user_id": "44656907",
+          "body": "> `/mcp auth supabase` doesn't seem to be working\r\n> \r\n> ```shell\r\n> > /mcp auth supabase                                                            \r\n>                                                                                 \r\n>                                                                                 \r\n> \u2139 Starting OAuth authentication for MCP server 'supabase'...                    \r\n> \u2715 Failed to authenticate with MCP server 'supabase': Failed to discover OAuth  \u2588\r\n>   configuration from MCP server\r\n> ```\r\n\r\nAuth works on [`v0.20.2`](https://github.com/google-gemini/gemini-cli/releases/tag/v0.20.2) ",
+          "created_at": "2025-12-15T13:21:40Z",
+          "url": "https://github.com/supabase/supabase/pull/40613#issuecomment-3655621188"
+        },
+        {
+          "comment_id": 3655785647,
+          "user_login": "Rodriguespn",
+          "user_id": "44656907",
+          "body": "@mattrossman Updated the install mcp server command to install the mcp itself and not the extension (which is not available yet)\r\n\r\n```bash\r\ngemini mcp add -t http supabase https://mcp.supabase.com/\r\n```\r\n\r\nAlso tested the auth on my end and it worked for the latest version `0.20.2`. Also added a disclaimer to use `v0.20.2` or higher",
+          "created_at": "2025-12-15T13:58:13Z",
+          "url": "https://github.com/supabase/supabase/pull/40613#issuecomment-3655785647"
+        },
+        {
+          "comment_id": 3655805619,
+          "user_login": "Rodriguespn",
+          "user_id": "44656907",
+          "body": "> ## Walkthrough\r\n> Added support for Gemini CLI as a new MCP client in the UI patterns package. This includes a new `GeminiMcpConfig` type definition with configuration transformation logic, a type guard function, and corresponding client configuration constants with instructions for setup and authentication.\r\n> \r\n> ## Changes\r\n> Cohort / File(s)\tChange Summary\r\n> **Gemini CLI MCP Client Configuration**\r\n> `packages/ui-patterns/src/McpUrlBuilder/constants.tsx`\tAdded Gemini CLI MCP client entry to `MCP_CLIENTS` with configuration for label, icon, config file, and external docs URL. Includes `transformConfig` to map Supabase URL, `primaryInstructions` for server addition, and `alternateInstructions` for authentication setup. Added import for `GeminiMcpConfig` type. \u26a0\ufe0f Note: Entry appears duplicated in the array.\r\n> **Gemini CLI MCP Type Definitions**\r\n> `packages/ui-patterns/src/McpUrlBuilder/types.ts`\tIntroduced `GeminiMcpConfig` interface with `mcpServers.supabase.httpUrl` property. Extended `McpClientConfig` union type to include `GeminiMcpConfig`. Added `isGeminiMcpConfig` type guard function. Enhanced `getMcpUrl` function with conditional branch to handle Gemini CLI config.\r\n> ## Estimated code review effort\r\n> \ud83c\udfaf 2 (Simple) | \u23f1\ufe0f ~12 minutes\r\n> \r\n> * **Attention points:**\r\n>   \r\n>   * Verify that the duplicate Gemini CLI entry in `MCP_CLIENTS` is intentional or should be removed\r\n>   * Confirm the `transformConfig` logic correctly maps the Supabase URL to `mcpServers.supabase.httpUrl`\r\n>   * Validate that `isGeminiMcpConfig` type guard properly distinguishes Gemini CLI config from other client types\r\n> \r\n> ## Suggested reviewers\r\n> * mattrossman\r\n> \r\n> ## Poem\r\n> > \ud83d\udc30 A CLI so bright, with Gemini's gleam,\r\n> > Now MCP flows through the config stream,\r\n> > Types guard the path, transformations aligned,\r\n> > New client support, so thoughtfully designed! \u2728\r\n> \r\n> ## Pre-merge checks and finishing touches\r\n> \u274c Failed checks (1 warning)\r\n> Check name\tStatus\tExplanation\tResolution\r\n> Docstring Coverage\t\u26a0\ufe0f Warning\tDocstring coverage is 25.00% which is insufficient. The required threshold is 80.00%.\tYou can run `@coderabbitai generate docstrings` to improve docstring coverage.\r\n> \u2705 Passed checks (2 passed)\r\n> Check name\tStatus\tExplanation\r\n> Title check\t\u2705 Passed\tThe title 'feat: Add Gemini CLI client configuration support' directly and clearly summarizes the main change of adding Gemini CLI support to the MCP URL Builder.\r\n> Description check\t\u2705 Passed\tThe PR description covers the key required sections with appropriate detail: change type, current/new behavior, and context. However, it lacks explicit confirmation of CONTRIBUTING.md review.\r\n> \u2728 Finishing touches\r\n> * [ ]   \ud83d\udcdd Generate docstrings\r\n> \r\n> \ud83e\uddea Generate unit tests (beta)\r\n> * [ ]     Create PR with unit tests\r\n> * [ ]     Post copyable unit tests in a comment\r\n> * [ ]     Commit unit tests in branch `docs/add-gemini-cli-mcp-client`\r\n> \r\n> Comment `@coderabbitai help` to get the list of available commands and usage tips.\r\n\r\n- **Duplicate Gemini CLI entry in `MCP_CLIENTS`**\r\n  - There is only one Gemini CLI entry in `MCP_CLIENTS` (the object with `key: 'gemini-cli'` in `constants.tsx`), so there is no duplicate that needs to be removed.\r\n\r\n- **`transformConfig` mapping to `mcpServers.supabase.httpUrl`**\r\n  - The Gemini CLI `transformConfig` takes a `McpClientBaseConfig` and returns:\r\n    ```ts\r\n    transformConfig: (config): GeminiMcpConfig => {\r\n      return {\r\n        mcpServers: {\r\n          supabase: {\r\n            httpUrl: config.mcpServers.supabase.url,\r\n          },\r\n        },\r\n      }\r\n    },\r\n    ```\r\n  - This correctly maps the generic `config.mcpServers.supabase.url` into the Gemini-specific `mcpServers.supabase.httpUrl`, matching the `GeminiMcpConfig` shape defined in `types.ts`.\r\n\r\n- **`isGeminiMcpConfig` type guard behavior**\r\n  - The type guard is implemented as:\r\n    ```ts\r\n    export function isGeminiMcpConfig(config: McpClientConfig): config is GeminiMcpConfig {\r\n      return (\r\n        'mcpServers' in config &&\r\n        'supabase' in config.mcpServers &&\r\n        'httpUrl' in config.mcpServers.supabase\r\n      )\r\n    }\r\n    ```\r\n  - Only `GeminiMcpConfig` defines `mcpServers.supabase.httpUrl`, so this guard uniquely identifies Gemini CLI configs and works correctly with `getMcpUrl`, which branches on `isGeminiMcpConfig` before the more general `isMcpServersConfig` check.",
+          "created_at": "2025-12-15T14:03:16Z",
+          "url": "https://github.com/supabase/supabase/pull/40613#issuecomment-3655805619"
+        },
+        {
+          "comment_id": 3656825478,
+          "user_login": "Rodriguespn",
+          "user_id": "44656907",
+          "body": "@ChrisChinchilla the `zone-www-dot-com` CI job is timing out and I can't understand why. Any idea?",
+          "created_at": "2025-12-15T17:33:05Z",
+          "url": "https://github.com/supabase/supabase/pull/40613#issuecomment-3656825478"
+        }
+      ]
+    },
+    {
+      "issue_number": "40985",
+      "user_id": "8333090",
+      "username": "jdgamble555",
+      "before_comments": [
+        {
+          "comment_id": 3602801461,
+          "user_login": "jdgamble555",
+          "user_id": "8333090",
+          "body": "@mandarini - Any movement on this? Again, I'm happy to put the work in to build demo / write docs for SvelteKit / NextJS / SolidStart / QwikCity / Nuxt / AnalogJS and React Router, but until you guys tell me how you want it done, NONE of the JS docs are up to date and in working order...\n\nJ",
+          "created_at": "2025-11-20T00:05:23Z",
+          "url": "https://github.com/supabase/supabase/issues/40985#issuecomment-3602801461"
+        },
+        {
+          "comment_id": 3602801496,
+          "user_login": "jdgamble555",
+          "user_id": "8333090",
+          "body": "@ChrisChinchilla @mandarini  - I went down the rabbit hole. `getClaims()` doesn't actually solve anything, it creates more issues. Clearly, it still calls `getSession()`, which is an extraneous call, unless a `jwt` is passed.\n\nhttps://github.com/supabase/supabase-js/blob/0afbf0037a135d5793e42b8b8eb5d06b16f2a845/packages/core/auth-js/src/GoTrueClient.ts#L3701\n\nHowever, in our case, we need to get the JWT and parse it.  `supabase-ssr` should handle ALL OF THIS for us.\n\n- Get `jwt` from token from cookie\n- Pass `jwt` to `getClaims(jwt)` which should validate it, validate token, expiration, kid, etc\n- Logout if something is wrong with token\n- Call refresh token if it is expired to get new token (extraneous call)\n- Save new access_token and refresh_token to cookies\n- Logout if refresh token is expired\n\n\nWe should not have to think about any of this.  It should just be easy.  We call a function `getUser()` that does all of this. It DOES NOT call any extraneous call unless the access_token or refresh_token is expired.\n\nIt should, however, call the server for updating user info, password changes, etc (I think it does this now).\n\nSo, `supabase-ssr` needs its own `getUser()` function interally, something like:\n```ts\n\nexport const getUser = () => {\n\n    let { access_token: jwt, refresh_token, expires_at } = some_function_parse_cookies_internally();\n\n    if (!jwt) {\n        logout();\n        return null;\n    }\n\n    if (expired < now) {\n        const { data: refreshed, error: refreshError } = await supabase.auth.refreshSession({\n          refresh_token: refreshToken\n        });\n        if (refreshError) {\n          logout();\n          return null;\n        }\n        jwt = refreshed;\n    }\n\n    // get claims checks expiration, kid, etc...\n    const { data, error: claimsError } = await supabase.auth.getClaims(jwt);\n\n    if (claimsError) {\n        logout();\n        return null;\n    }\n\n    return data;\n}\n```\nPseudocode obviously, but this should all be handled internally, and there should NOT be an extra request to the server unless necessary.\n\nJ",
+          "created_at": "2025-11-23T02:22:05Z",
+          "url": "https://github.com/supabase/supabase/issues/40985#issuecomment-3602801496"
+        },
+        {
+          "comment_id": 3602801510,
+          "user_login": "jdgamble555",
+          "user_id": "8333090",
+          "body": "@ChrisChinchilla - I saw you PR. You have:\n```\nAlways use supabase.auth.getClaims() to protect pages and user data.\n```\nBut, in fact, we DON'T want to do this. As it stands, it will ALWAYS run an extra fetch on each request, slowing down our apps. We ONLY want to run an extra fetch when the token is expired, or we are doing a secure action like change password.\n\nI'm not sure if `getCliams()` iteself needs to be modified, or if `@supabase/ssr` needs to handle this differently? Either way, this definitely needs to be addressed.\n\nPlease advise.\n\nJ",
+          "created_at": "2025-12-01T21:15:04Z",
+          "url": "https://github.com/supabase/supabase/issues/40985#issuecomment-3602801510"
+        },
+        {
+          "comment_id": 3602801594,
+          "user_login": "jdgamble555",
+          "user_id": "8333090",
+          "body": "So `getClaims()` calls `getSession()` under the hood, which calls a number of other functions. `getSession()` calls the server regardless, which is different from the global `jwk()` cache.  It is still getting a new JWK from my understanding, but I would have to spend more time going through source code to confirm.\n\nAssuming you're right, or this gets fixed, it still has two different problems.\n\n1. We shouldn't have to think about which completely different function to run.  Maybe a `getUser(true)` for sensitive actions and just `getUser()` for regular actions (how Firebase handles it)\n2. They return completely different types. This is not developer friendly and would require us to manually update our app to handle different return types.\n\nJ",
+          "created_at": "2025-12-02T03:06:06Z",
+          "url": "https://github.com/supabase/supabase/issues/40985#issuecomment-3602801594"
+        },
+        {
+          "comment_id": 3604234560,
+          "user_login": "jdgamble555",
+          "user_id": "8333090",
+          "body": "@ChrisChinchilla - Can you confirm the general usage of `getClaims()` after talking with the team?\n\nI'm assuming:\n\n| Need                                | Use `getClaims()`?        | Use `getUser()`?            |\n|-------------------------------------|----------------------------|------------------------------|\n| User ID (`sub`)                     | \u2714 Always                   | Optional                     |\n| Role / permissions                  | \u2714 Always                   | Optional                     |\n| `app_metadata`                      | \u2714 Only if embedded         | \u2714 Always                     |\n| `user_metadata`                     | \u2714 Only if embedded         | \u2714 Always                     |\n| Email                               | \u2714 Always         | \u2714 Always                     |\n| Phone                               | \u2714 Only if embedded         | \u2714 Always                     |\n| Revocation awareness (logout-all)   | \u274c No                       | \u2714 Yes                        |\n| Change Pass / Email | \u2714 Yes | Used Under Hood |\n| Highly sensitive operations         | \u274c No                       | \u2714 Yes                        |\n| Normal authorization logic          | \u2714 Yes                       | Optional                     |\n| Fast edge functions                 | \u2714 Yes                       | Optional                     |\n| Service Role or Drizzle | \u2714 Yes    | Optional |\n| Service Role or Drizzle Sensitive | \u274c No | \u2714 Always |\n\n\nDoes this look correct?\n\nJ",
+          "created_at": "2025-12-02T22:34:30Z",
+          "url": "https://github.com/supabase/supabase/issues/40985#issuecomment-3604234560"
+        }
+      ],
+      "after_comments": [
+        {
+          "comment_id": 3663036735,
+          "user_login": "jdgamble555",
+          "user_id": "8333090",
+          "body": "I was wondering what you meant with `getUser`... but yeah makes sense.  I guess you could convert it to `User` or `Session`, but a common type would nice be for either.\n\nHonestly, there should just be one function for all of these:\n- `getUser`\n- `getClaims`\n- `getSession`\n\ncall it: `getUser()`, and if there is a need to verify immediately, add an option to get the latest data from SB servers like `getUser(true)`.... done\n\nI guess we could build this ourselves, but we shouldn't have to IMHO.\n\nJ",
+          "created_at": "2025-12-17T00:31:47Z",
+          "url": "https://github.com/supabase/supabase/issues/40985#issuecomment-3663036735"
+        },
+        {
+          "comment_id": 3670602495,
+          "user_login": "jdgamble555",
+          "user_id": "8333090",
+          "body": "@ChrisChinchilla \n\n- Role / Permissions: Not everyone uses RLS. RLS is a pain and not easy to implement, especially when you can just lock the table and use Drizzle or Supabase Admin directly on the server. In those cases, you would use the user id from the claim `user.sub` to create your own rules. There is also the `role` in the user table, which could be customized, but same scenario.\n- org_id / tentant info: I removed that from the table, as more relevant to app_data.\n- Email: Yes, always present, but again, for sensitive operations needing latest data, use getUser\n- Phone: Not always present in either since phone is not required, hence, if embedded.\n- Normal Authorization Logic: Here I am referring to normal database calls (not sensitive like password changes or pay-wall)\n\n> The user could use getClaims to get token data to perform offline authorization (i.e., for real-time applications independent of the DB), but RLS would be used when interacting with the database and thus getClaims and getUser would be irrelevant\n\nNot irrelevant at all.  Yes, if you're using supabase on the front end (like real time data), you MUST use RLS for proper security, however, an extra database call is very relevant. You don't want to call `getUser` which adds an extra fetch to the server when the claim is already in your session cookie.\n\n> In summary, the best use case for getClaims is ensuring the user has a valid session before trying to interact with the project's data API so that the user doesn't get a bunch of 401 errors\n\nAgreed, but we need something like my table (updated) to clarify the nuances.\n\n> Put more succinctly: getClaims is biased towards session validation, getUser is biased towards user record retrieval\n\nAlmost, but one very large caveat. You need to validate the session with `getClaims()`, but you also need the user ID for querying the database (again, Drizzle is extremely popular with supabase, and supabase admin directly prevents having to think about complex RLS queries). Yes you want to use `getUser()` with user record retrieval, but also any secure data transactions when NOT using RLS.\n\nYou may me realize updating password or user table will use `getUser` anyway or latest session from database.\n\nSee [Updated Table](https://github.com/supabase/supabase/issues/40985#issuecomment-3604234560) - probably need 2 tables, one with RLS, and one without.\n\nI think as long as it is clear we are using RLS in the documentation, it is fine. However, any complex application is going to start using complex methods (RLS + Drizzle + Custom API points using Supabase Admin etc).\n\nAnd a LOT of people like Drizzle.  Supabase still does not handle transactions on its own at all (you can't even do nested mutations like prisma), and very few people know how to write a custom function correctly, so Drizzle will be the way for any complex app.\n\nA table similar to mine would definitely help.\n\nJ\n",
+          "created_at": "2025-12-18T14:34:33Z",
+          "url": "https://github.com/supabase/supabase/issues/40985#issuecomment-3670602495"
+        },
+        {
+          "comment_id": 3679073327,
+          "user_login": "jdgamble555",
+          "user_id": "8333090",
+          "body": "So I created a helper function for SvelteKit (this could be copied to other frameworks) that I think covers 99% of scenarios.\n### app.d.ts\nAdd the `UserData` type for the reusable data. You could add custom claim information here as well.\n```ts\nimport type { Database } from '$lib/database.types'\nimport {\n\tSupabaseClient,\n\ttype UserAppMetadata,\n\ttype UserMetadata\n} from '@supabase/supabase-js'\n// See https://kit.svelte.dev/docs/types#app\n// for information about these interfaces\ndeclare global {\n\n\ttype UserData = {\n\t\tid: string;\n\t\temail: string | null;\n\t\tphone: string | null;\n\t\tuser_metadata: UserMetadata | null;\n\t\tapp_metadata: UserAppMetadata | null;\n\t\trole: string | null;\n\t\texpires_at: number;\n\t};\n\n\tnamespace App {\n\t\t// interface Error {}\n\n\t\tinterface Locals {\n\t\t\tsupabase: SupabaseClient<Database>\n\t\t\tgetUser(latestFromServer?: boolean): Promise<{\n\t\t\t\tuser: UserData | null\n\t\t\t\terror: Error | null\n\t\t\t}>\n\t\t}\n\t\tinterface PageData {\n\t\t\tuser: UserData | null\n\t\t}\n\t\t// interface PageState {}\n\t\t// interface Platform {}\n\t}\n}\n\nexport { };\n```\n### hooks.server.ts\nWe also need a common reusable `getUser()` function.\n```ts\nimport {\n  PUBLIC_SUPABASE_URL,\n  PUBLIC_SUPABASE_PUBLISHABLE_KEY\n} from '$env/static/public'\nimport type { Database } from '$lib/database.types';\nimport { createServerClient } from '@supabase/ssr'\nimport type { Handle } from '@sveltejs/kit'\n\nexport const handle: Handle = async ({ event, resolve }) => {\n\n  event.locals.supabase = createServerClient<Database>(\n    PUBLIC_SUPABASE_URL,\n    PUBLIC_SUPABASE_PUBLISHABLE_KEY,\n    {\n      cookies: {\n        getAll: () => event.cookies.getAll(),\n        setAll: (cookiesToSet) => {\n          cookiesToSet.forEach(({ name, value, options }) => {\n            event.cookies.set(name, value, { ...options, path: '/' })\n          })\n        }\n      }\n    });\n\n  event.locals.getUser = async (latestFromServer = false) => {\n\n    const {\n      data: claimsData,\n      error: claimsError\n    } = await event.locals.supabase.auth.getClaims();\n\n    if (claimsError) {\n      return {\n        error: claimsError,\n        user: null\n      };\n    }\n\n    if (!claimsData) {\n      return {\n        error: null,\n        user: null\n      };\n    }\n\n    const { claims } = claimsData;\n\n    if (latestFromServer) {\n      const {\n        data: userData,\n        error: userError\n      } = await event.locals.supabase.auth.getUser();\n\n      if (userError) {\n        return {\n          error: userError,\n          user: null\n        };\n      }\n\n      if (!userData) {\n        return {\n          error: null,\n          user: null\n        };\n      }\n\n      const { user } = userData;\n\n      return {\n        error: null,\n        user: {\n          id: user.id,\n          email: user.email || null,\n          phone: user.phone || null,\n          user_metadata: user.user_metadata || null,\n          app_metadata: user.app_metadata || null,\n          role: user.role || null,\n          expires_at: claims.exp\n        }\n      };\n    }\n\n    return {\n      error: null,\n      user: {\n        id: claims.sub,\n        email: claims.email || null,\n        phone: claims.phone || null,\n        user_metadata: claims.user_metadata || null,\n        app_metadata: claims.app_metadata || null,\n        role: claims.role || null,\n        expires_at: claims.exp\n      }\n    };\n  }\n\n  return resolve(event, {\n    filterSerializedResponseHeaders(name: string) {\n      return name === 'content-range' || name === 'x-supabase-api-version'\n    }\n  });\n}\n```\nIn the case we need to get the freshest `getUser` data from the database, which should mainly be cases when you need the latest row from the User table, you can call:\n```ts\nconst { locals: { getUser } } = getRequestEvent();\n\n// pass true for latest User\n\nconst { user } = await getUser(true);\n```\nYou shouldn't need any of the other session information, as Supabase will handle this automatically. When the claim expires, `getClaims()` will automatically refresh the claim on the server under the hood. \n\nI've updated my [sveltekit-supabase-demo](https://github.com/jdgamble555/sveltekit-supabase-demo) repo for these changes.\n\nThis is how I believe the docs should use this for simplicity, with the exception of adding [Custom Claim](https://supabase.com/docs/guides/database/postgres/custom-claims-and-role-based-access-control-rbac) info to these types.\n\nJ\n",
+          "created_at": "2025-12-21T16:28:43Z",
+          "url": "https://github.com/supabase/supabase/issues/40985#issuecomment-3679073327"
+        }
+      ]
+    },
+    {
+      "issue_number": "40985",
+      "user_id": "25783093",
+      "username": "j4crev",
+      "before_comments": [
+        {
+          "comment_id": 3602801547,
+          "user_login": "j4crev",
+          "user_id": "25783093",
+          "body": "> @ChrisChinchilla - I saw you PR. You have:\n> ```\n> Always use supabase.auth.getClaims() to protect pages and user data.\n> ```\n> But, in fact, we DON'T want to do this. As it stands, it will ALWAYS run an extra fetch on each request, slowing down our apps. We ONLY want to run an extra fetch when the token is expired, or we are doing a secure action like change password.\n> \n> I'm not sure if `getCliams()` iteself needs to be modified, or if `@supabase/ssr` needs to handle this differently? Either way, this definitely needs to be addressed.\n> \n> Please advise.\n> \n> J\n\nIt does do a fetch, but after the first one, the Supabase global cache should be kicking in, greatly reducing the latency - to single-digit ms, based on my experience.\n\nI think the following has been said before, but neither `getClaims` or `getUser` are best for every situation.\n\nPersonally, with very little real-world experience mind you, I think `getClaims` should be the default in docs, but with a very visible disclaimer for when `getUser` is needed.",
+          "created_at": "2025-12-02T02:40:06Z",
+          "url": "https://github.com/supabase/supabase/issues/40985#issuecomment-3602801547"
+        },
+        {
+          "comment_id": 3602801629,
+          "user_login": "j4crev",
+          "user_id": "25783093",
+          "body": "@jdgamble555 I definitely understand the two pain points.\n\nAs for `getSession()`: it should only be contacting the server if the access_token is expired; which I'd think would be the exception, not the rule - but I suppose it depends on how the app logic is designed, and user behavior.",
+          "created_at": "2025-12-02T12:27:29Z",
+          "url": "https://github.com/supabase/supabase/issues/40985#issuecomment-3602801629"
+        }
+      ],
+      "after_comments": [
+        {
+          "comment_id": 3661093402,
+          "user_login": "j4crev",
+          "user_id": "25783093",
+          "body": "@jdgamble555 your table seems on-point to me.\n\n[removed ignorant spat about `getUser` and `id`, after I realized I was thinking of `getSession`]\n\nThis is how I'm constructing a \"validated session\" of type `Session` using `getSession()` and `getClaims()` together - assuming the type hasn't changed recently.\n```js\nreturn {\n      access_token: session.access_token,\n      refresh_token: session.refresh_token,\n      expires_at: claims.exp,\n      expires_in: claims.exp - Math.round(Date.now() / 1000),\n      token_type: 'bearer',\n      user: {\n          app_metadata: claims.app_metadata ?? {},\n          aud: 'authenticated',\n          created_at: '', // per recent changes, you may be able to access this in session.user without triggering a warning\n          id: claims.sub,\n          user_metadata: claims.user_metadata ?? {},\n          is_anonymous: claims.is_anonymous\n      }\n}\n```",
+          "created_at": "2025-12-16T15:21:12Z",
+          "url": "https://github.com/supabase/supabase/issues/40985#issuecomment-3661093402"
+        }
+      ]
+    },
+    {
+      "issue_number": "40985",
+      "user_id": "42080",
+      "username": "ChrisChinchilla",
+      "before_comments": [
+        {
+          "comment_id": 3602801675,
+          "user_login": "ChrisChinchilla",
+          "user_id": "42080",
+          "body": "Hi all, so after a series of long conversations, we've put together a plan for improving the whole explanation of when to use `getUser` and `getClaims`, and encouraging people to use these over `getSession`. The bad news is that after digging in, there are a fair few examples and docs around those examples to update, so it will take a little while. But we're on it.\n\nI can't speak too much about the actual functionality of these methods, only explaining them, as I'm just docs\u2026\n\nI'm also going to transfer this issue to the main repo and rename it to match our general strategy.",
+          "created_at": "2025-12-02T16:05:34Z",
+          "url": "https://github.com/supabase/supabase/issues/40985#issuecomment-3602801675"
+        }
+      ],
+      "after_comments": [
+        {
+          "comment_id": 3669974176,
+          "user_login": "ChrisChinchilla",
+          "user_id": "42080",
+          "body": "I have some further clarifications and questions from @jnschaeffer mostly aimed at your table @jdgamble555 \n\n- Role / permissions: Is this referring to the role claim, which is actually about the Postgres role for the user? if so, that's not something the application should necessarily be concerned with (IMO) and is not so relevant with `getClaims`\n- org_id / tenant info: these are user application-specific concerns. An application user has no relationship to a Supabase org. if the user wants these in a token, they would use app metadata or a [custom access token hook](https://supabase.com/docs/guides/auth/auth-hooks/custom-access-token-hook) and get the data using `getClaims`.\n- Email: should always be present in the token per [documentation](https://supabase.com/docs/guides/auth/jwt-fields#required-claims), but may be stale. use getClaims when you want to get the value fast, and getUser if you need to ensure you are getting the freshest data\n- Phone: same as for email\n- Normal authorization logic: Not clear on what this means? The user could use `getClaims` to get token data to perform offline authorization (i.e., for real-time applications independent of the DB), but RLS would be used when interacting with the database and thus `getClaims` and `getUser` would be irrelevant\n\nIn summary, the best use case for `getClaims` is ensuring the user has a valid session before trying to interact with the project's data API so that the user doesn't get a bunch of 401 errors\n\nPut more succinctly: `getClaims` is biased towards session validation, `getUser` is biased towards user record retrieval\n\nAny thoughts? We have a project now scoped and all documentations that need updating recorded, so just getting any final input from the community.\n\nThanks!",
+          "created_at": "2025-12-18T12:07:57Z",
+          "url": "https://github.com/supabase/supabase/issues/40985#issuecomment-3669974176"
+        }
+      ]
+    },
+    {
+      "issue_number": "40625",
+      "user_id": "105971119",
+      "username": "kallebysantos",
+      "before_comments": [
+        {
+          "comment_id": 3566699734,
+          "user_login": "kallebysantos",
+          "user_id": "105971119",
+          "body": "Are you able to generate `--data-only` dumps? [docs ref](https://supabase.com/docs/reference/cli/supabase-db-dump)\n\nI believe that pg17 is already planned\n> ...with the upgrade path to Postgres 17.\n> https://github.com/supabase/supabase/issues/40676#issuecomment-3562655406",
+          "created_at": "2025-11-22T13:13:07Z",
+          "url": "https://github.com/supabase/supabase/issues/40625#issuecomment-3566699734"
+        }
+      ],
+      "after_comments": [
+        {
+          "comment_id": 3641975495,
+          "user_login": "kallebysantos",
+          "user_id": "105971119",
+          "body": "Hey @IPJT \ud83d\udc9a\nI'm assuming that your project at Platform did already been upgraded automatically to v17.\n\nCould you explain more about your local environment? Are you trying to run it from `supabase start` command? \u2013 if is that your case, please double check if your using the latest cli version \ud83d\udc9a",
+          "created_at": "2025-12-11T13:37:08Z",
+          "url": "https://github.com/supabase/supabase/issues/40625#issuecomment-3641975495"
+        }
+      ]
+    },
+    {
+      "issue_number": "40625",
+      "user_id": "25409346",
+      "username": "IPJT",
+      "before_comments": [
+        {
+          "comment_id": 3589892273,
+          "user_login": "IPJT",
+          "user_id": "25409346",
+          "body": "> Are you able to generate `--data-only` dumps? [docs ref](https://supabase.com/docs/reference/cli/supabase-db-dump)\n> \n> I believe that pg17 is already planned\n> \n> > ...with the upgrade path to Postgres 17.\n> > [#40676 (comment)](https://github.com/supabase/supabase/issues/40676#issuecomment-3562655406)\n\nHmm, not sure what you're asking. I am able to generate dumps locally. The problem is the daily backups created by Supabase, downloadable on the dashboard containing Postgres 17.6+ commands that's not compatible with my DB-instance running 15.8. \n\nAm I misunderstanding your question? ",
+          "created_at": "2025-11-28T16:38:54Z",
+          "url": "https://github.com/supabase/supabase/issues/40625#issuecomment-3589892273"
+        }
+      ],
+      "after_comments": [
+        {
+          "comment_id": 3718699689,
+          "user_login": "IPJT",
+          "user_id": "25409346",
+          "body": "> Hey [@IPJT](https://github.com/IPJT) \ud83d\udc9a I'm assuming that your project at Platform did already been upgraded automatically to v17.\n> \n> Could you explain more about your local environment? Are you trying to run it from `supabase start` command? \u2013 if is that your case, please double check if your using the latest cli version \ud83d\udc9a\n\nHi @kallebysantos \n\nSorry for the late reply. Nope, the hosted project was not upgraded to v17. If this was the case, there wouldn't have been an issue. The issue is that the hosted project was running v15 whereas the automatically created db dumps were not compatible with v15. \n\nThanks",
+          "created_at": "2026-01-07T12:45:44Z",
+          "url": "https://github.com/supabase/supabase/issues/40625#issuecomment-3718699689"
+        }
+      ]
+    },
+    {
+      "issue_number": "40686",
+      "user_id": "56412611",
+      "username": "aantti",
+      "before_comments": [
+        {
+          "comment_id": 3563905982,
+          "user_login": "aantti",
+          "user_id": "56412611",
+          "body": "Can you provide a bit more detail? Not sure I understand the 44307 vs 8089 port configuration. Are you bypassing Kong when accessing Studio? Can you also include the URL you're using to upload larger files?",
+          "created_at": "2025-11-21T17:03:48Z",
+          "url": "https://github.com/supabase/supabase/issues/40686#issuecomment-3563905982"
+        },
+        {
+          "comment_id": 3566793223,
+          "user_login": "aantti",
+          "user_id": "56412611",
+          "body": "@BenIsenstein For more context on resumable uploads bigger than 6MB and the recent fix I've added - see PR #40500. There's another open PR for Storage than will address the double slash issue - https://github.com/supabase/storage/pull/801",
+          "created_at": "2025-11-22T15:14:40Z",
+          "url": "https://github.com/supabase/supabase/issues/40686#issuecomment-3566793223"
+        },
+        {
+          "comment_id": 3566838495,
+          "user_login": "aantti",
+          "user_id": "56412611",
+          "body": "@Ryanznoco re:\n> 44307 is a reverse proxy port that forwards 8089 to HTTPS with my domain name. Both large and small file uploads are accessed from the browser via `https://myhost:44307/`. However, the API endpoint used for large file uploads is `http://myhost:8000/storage/api/upload`, it is wrong, while small file uploads use `https://myhost:44307/storage/api/upload`, it is correct.\n\nSo it's an additional proxy in front of Kong, accepting external connections on port 44307, Kong behind the proxy exposed on port 8089 (but still port 8000 inside the container)?\n\nWhat's happening here is that when passing the request to Storage, Kong sets `X-Forwarded-Port` and `X-Forwarded-Proto` headers with its _internal_ (inside the container) values. Storage builds the `location` header in its response to larger-than-6-MB uploads from these headers (if `REQUEST_ALLOW_X_FORWARDED_PATH` is set), and it becomes a wrong URL. There's a workaround for that, but it will require:\n  1. Making sure your proxy sends `X-Forwarded-Proto` and `X-Forwarded-Port` (usually requires manual config)\n  2. Adding `KONG_TRUSTED_IPS` with your proxy's IP (so Kong trusts the forwarded headers)\n\nHowever, a solution suggested by @singh-inder where you'd proxy to Storage directly, bypassing Kong - is probably way more straightforward.\n",
+          "created_at": "2025-11-22T16:08:14Z",
+          "url": "https://github.com/supabase/supabase/issues/40686#issuecomment-3566838495"
+        },
+        {
+          "comment_id": 3597615887,
+          "user_login": "aantti",
+          "user_id": "56412611",
+          "body": "This workaround was covered by @singh-inder [here](https://stackoverflow.com/questions/79057613/supabase-error-when-trying-to-upload-my-file/79633771#79633771). I've mentioned it in PR #40500. I think you might have mixed it up, though? (If changing, should be `TUS_URL_PATH: /storage/v1/upload/resumable`)\n\nAgain, do not use both `REQUEST_ALLOW_X_FORWARDED_PATH` and `TUS_URL_PATH` simultaneously in `docker-compose.yml`.",
+          "created_at": "2025-12-01T16:41:20Z",
+          "url": "https://github.com/supabase/supabase/issues/40686#issuecomment-3597615887"
+        },
+        {
+          "comment_id": 3615990914,
+          "user_login": "aantti",
+          "user_id": "56412611",
+          "body": "@Marchccc Can you possibly describe your particular issue? Are you using a proxy in front of Kong? If so, what proxy? What's your current configuration for the storage service in docker-compose? \ud83d\ude4f",
+          "created_at": "2025-12-05T09:26:47Z",
+          "url": "https://github.com/supabase/supabase/issues/40686#issuecomment-3615990914"
+        },
+        {
+          "comment_id": 3617020732,
+          "user_login": "aantti",
+          "user_id": "56412611",
+          "body": "@Marchccc\n\n> I\u2019m not sure what I did wrong.\n\nYou did nothing wrong :) It's just a fairly convoluted and obscure part of the configuration that I'm guessing wasn't really taken much into account regarding how much people would want to customize it \ud83d\ude48\ud83d\udd96\n",
+          "created_at": "2025-12-05T13:53:54Z",
+          "url": "https://github.com/supabase/supabase/issues/40686#issuecomment-3617020732"
+        },
+        {
+          "comment_id": 3617134924,
+          "user_login": "aantti",
+          "user_id": "56412611",
+          "body": "@Marchccc If there's no proxy on top of Kong \u2192 I believe you could add `KONG_PORT_MAPS: \"8001:8000\"` after the `environment` here:\n\nhttps://github.com/supabase/supabase/blob/0e861a24fc91bcfa9244555e97db6e9e73023eea/docker/docker-compose.yml#L76-L77\n\n```\n    environment:\n      KONG_PORT_MAPS: \"8001:8000\"\n      KONG_DATABASE: \"off\"\n```\n\n\ud83d\udd96 @singh-inder ",
+          "created_at": "2025-12-05T14:24:29Z",
+          "url": "https://github.com/supabase/supabase/issues/40686#issuecomment-3617134924"
+        }
+      ],
+      "after_comments": [
+        {
+          "comment_id": 3681577022,
+          "user_login": "aantti",
+          "user_id": "56412611",
+          "body": "@Marchccc When adding nginx in front of self-hosted, the Kong port maps starts to interfere the wrong way. You only need that configuration option when accessing Storage via Kong directly.\n\nThe easiest would be to proxy to Storage directly, e.g., see here:\n\nhttps://github.com/singh-inder/supabase-automated-self-host/blob/1752db295e9e5604600a6ee8f0e0b2b19dde768e/setup.sh#L647\n\n(This is @singh-inder's custom configuration script for self-hosted.)\n\nIt looks like you are running nginx on the same instance? In a container?",
+          "created_at": "2025-12-22T11:00:44Z",
+          "url": "https://github.com/supabase/supabase/issues/40686#issuecomment-3681577022"
+        }
+      ]
+    },
+    {
+      "issue_number": "40686",
+      "user_id": "11076355",
+      "username": "Marchccc",
+      "before_comments": [
+        {
+          "comment_id": 3615700045,
+          "user_login": "Marchccc",
+          "user_id": "11076355",
+          "body": "I\u2019ve also encountered this issue. Could anyone share a stable and working `docker.yml` file?",
+          "created_at": "2025-12-05T07:56:14Z",
+          "url": "https://github.com/supabase/supabase/issues/40686#issuecomment-3615700045"
+        },
+        {
+          "comment_id": 3616538315,
+          "user_login": "Marchccc",
+          "user_id": "11076355",
+          "body": "@aantti \nThank you for your response. Here is a bit more detail about my situation:\n\n\nMy project is deployed on the server in Docker form. I made the following modifications to the .env file:\n```\nSITE_URL=http://IP:8001\nAPI_EXTERNAL_URL=http://IP:8001\nSUPABASE_PUBLIC_URL=http://IP:8001\n```\n\nAccessed through ```http://IP:8001/```, completed login, created a bucket, and uploaded an image larger than 6 MB to the bucket. \nThrough the Network tab, I found:\n\nPOST\n```\nhttp://IP:8001/storage/v1/upload/resumable\n```\n\nThe response header Location is:\n```\nLocation: http://IP:8000/storage/v1//upload/resumable/MS9HZW1pbmlfR2VuZXJhdGVkX0ltYWdlX2p3OGhrbmp3OGhrbmp3OGgucG5nLzY0NjQyODJhLTY4YWQtNDkxZC1iODdjLTk2MzVjZTI3ZWYxNQ\nP\n```\n\nAnd the subsequent requests were sent to:\n```\nhttp://IP:8000/storage/v1//upload/resumable/MS9HZW1pbmlfR2VuZXJhdGVkX0ltYWdlX2p3OGhrbmp3OGhrbmp3OGgucG5nLzY0NjQyODJhLTY4YWQtNDkxZC1iODdjLTk2MzVjZTI3ZWYxNQ\n```\n\n\u2026the resumable multipart upload should be going through port 8001, but I\u2019m not sure what I did wrong.",
+          "created_at": "2025-12-05T11:38:47Z",
+          "url": "https://github.com/supabase/supabase/issues/40686#issuecomment-3616538315"
+        }
+      ],
+      "after_comments": [
+        {
+          "comment_id": 3636034572,
+          "user_login": "Marchccc",
+          "user_id": "11076355",
+          "body": "@aantti Thank you for providing the solution \u2014 this configuration **works**!",
+          "created_at": "2025-12-10T08:57:32Z",
+          "url": "https://github.com/supabase/supabase/issues/40686#issuecomment-3636034572"
+        },
+        {
+          "comment_id": 3678651858,
+          "user_login": "Marchccc",
+          "user_id": "11076355",
+          "body": "I am now trying to access using the domain name, and I have set the `.env` as follows:\n```\nKONG_HTTP_PORT=8001\nSITE_URL=https://testbackend.myhost.com\nAPI_EXTERNAL_URL=https://testbackend.myhost.com\nSUPABASE_PUBLIC_URL=https://testbackend.myhost.com\n```\n\ndocker-compose.yml:\n```\nkong\n\tenvironment\n\t\tKONG_PORT_MAPS: \"8001:8000\"\n```\n\nnginx\uff1a\n```\n    location /health {\n        access_log off;\n        return 200 \"healthy\\n\";\n        add_header Content-Type text/plain;\n    }\n\n    location ~ ^/storage/v1/upload/resumable {\n        proxy_buffering off;\n        proxy_request_buffering off;\n        client_max_body_size 0;\n\n        proxy_set_header Connection '';\n        proxy_http_version 1.1;\n        proxy_set_header Host $host;\n        proxy_set_header X-Real-IP $remote_addr;\n        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n        proxy_set_header X-Forwarded-Proto $scheme;\n        proxy_set_header X-Forwarded-Port 443;\n        proxy_set_header X-Forwarded-Prefix \"/storage/v1\";\n\n        proxy_read_timeout 3600s;\n        proxy_send_timeout 3600s;\n\n        proxy_pass http://127.0.0.1:8001;\n    }\n\n    location / {\n        proxy_pass http://127.0.0.1:8001;\n        proxy_http_version 1.1;\n        proxy_set_header Upgrade $http_upgrade;\n        proxy_set_header Connection 'upgrade';\n        proxy_set_header Host $host;\n        proxy_set_header X-Real-IP $remote_addr;\n        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;\n        proxy_set_header X-Forwarded-Proto $scheme;\n        proxy_set_header X-Forwarded-Port 443;\n        proxy_cache_bypass $http_upgrade;\n\n        client_max_body_size 0;\n        proxy_buffering off;\n        proxy_request_buffering off;\n        proxy_read_timeout 3600s;\n        proxy_send_timeout 3600s;\n    }\n    \nlocation ~ .*\\.(gif|jpg|jpeg|png|bmp|swf)$\n{\n  proxy_pass http://127.0.0.1:8001;\n}\nlocation ~ .*\\.(js|css)?$\n{\n  proxy_pass http://127.0.0.1:8001;\n}\n```\n\nWhen I upload an image larger than 6MB to storage, the network request is:\n```\nhttp://127.0.0.1:8000/storage/v1//upload/resumable/YS9HZW1pbmlfR2VuZXJhdGVkX0ltYWdlX2p3OGhrbmp3OGhrbmp3OGgucG5nL2Q5OGFmODRhLThkOWItNGViNC04YjMzLTYwZTkwYTU4OTMyMw\n```\n\nHas anyone else encountered the same issue?",
+          "created_at": "2025-12-21T09:57:52Z",
+          "url": "https://github.com/supabase/supabase/issues/40686#issuecomment-3678651858"
+        }
+      ]
+    },
+    {
+      "issue_number": "40725",
+      "user_id": "56412611",
+      "username": "aantti",
+      "before_comments": [
+        {
+          "comment_id": 3570400725,
+          "user_login": "aantti",
+          "user_id": "56412611",
+          "body": "Can you possibly share the version of the logflare image too?",
+          "created_at": "2025-11-24T11:46:13Z",
+          "url": "https://github.com/supabase/supabase/issues/40725#issuecomment-3570400725"
+        },
+        {
+          "comment_id": 3571770088,
+          "user_login": "aantti",
+          "user_id": "56412611",
+          "body": "And also - how much RAM does this server have? Logflare is fairly memory-intensive at this point, the `Killed` part of the logs seems to indicate out-of-memory situation.",
+          "created_at": "2025-11-24T16:50:10Z",
+          "url": "https://github.com/supabase/supabase/issues/40725#issuecomment-3571770088"
+        },
+        {
+          "comment_id": 3595618992,
+          "user_login": "aantti",
+          "user_id": "56412611",
+          "body": "The same issue with the container being killed, or something else?",
+          "created_at": "2025-12-01T09:55:29Z",
+          "url": "https://github.com/supabase/supabase/issues/40725#issuecomment-3595618992"
+        }
+      ],
+      "after_comments": [
+        {
+          "comment_id": 3661985740,
+          "user_login": "aantti",
+          "user_id": "56412611",
+          "body": "@cosmic-zip I think that was a wrong password issue and resolved in Discord? :)",
+          "created_at": "2025-12-16T19:07:26Z",
+          "url": "https://github.com/supabase/supabase/issues/40725#issuecomment-3661985740"
+        },
+        {
+          "comment_id": 3702061055,
+          "user_login": "aantti",
+          "user_id": "56412611",
+          "body": "@dm-ra-01 It's usually happening here:\n\nhttps://github.com/supabase/postgres/blob/963c42deb24de5cf292590ac11eae4c4726cd178/migrations/db/migrate.sh#L46",
+          "created_at": "2025-12-31T11:54:07Z",
+          "url": "https://github.com/supabase/supabase/issues/40725#issuecomment-3702061055"
+        }
+      ]
+    },
+    {
+      "issue_number": "38850",
+      "user_id": "22655069",
+      "username": "Hallidayo",
+      "before_comments": [
+        {
+          "comment_id": 3580246313,
+          "user_login": "Hallidayo",
+          "user_id": "22655069",
+          "body": "Hi @midwid - Is storage working for you now in your project? If not its best to reach out to support so they can have a deeper look into your project.",
+          "created_at": "2025-11-26T08:59:20Z",
+          "url": "https://github.com/supabase/supabase/issues/38850#issuecomment-3580246313"
+        }
+      ],
+      "after_comments": [
+        {
+          "comment_id": 3696132884,
+          "user_login": "Hallidayo",
+          "user_id": "22655069",
+          "body": "Hi all, We\u2019re going to close this one due to inactivity. Please feel free to reopen if you\u2019re still having issues here or open a new issue. ",
+          "created_at": "2025-12-29T10:40:51Z",
+          "url": "https://github.com/supabase/supabase/issues/38850#issuecomment-3696132884"
+        }
+      ]
+    },
+    {
+      "issue_number": "38005",
+      "user_id": "22655069",
+      "username": "Hallidayo",
+      "before_comments": [
+        {
+          "comment_id": 3580300019,
+          "user_login": "Hallidayo",
+          "user_id": "22655069",
+          "body": "Hi @nicitaacom - Thanks for opening this one. Is this issue still happening for you?\n\nI've span up a local project and seems that the emails are coming through? \n\n",
+          "created_at": "2025-11-26T09:08:02Z",
+          "url": "https://github.com/supabase/supabase/issues/38005#issuecomment-3580300019"
+        }
+      ],
+      "after_comments": [
+        {
+          "comment_id": 3696290107,
+          "user_login": "Hallidayo",
+          "user_id": "22655069",
+          "body": "Hi all, We\u2019re going to close this one due to inactivity. Please feel free to reopen if you\u2019re still having issues here or open a new issue. ",
+          "created_at": "2025-12-29T11:42:28Z",
+          "url": "https://github.com/supabase/supabase/issues/38005#issuecomment-3696290107"
+        }
+      ]
+    },
+    {
+      "issue_number": "38005",
+      "user_id": "39565703",
+      "username": "nicitaacom",
+      "before_comments": [
+        {
+          "comment_id": 3580324966,
+          "user_login": "nicitaacom",
+          "user_id": "39565703",
+          "body": "> Hello,\n> \n> I think, I've got a similar issue:\n> \n> During registration in my app, the user should receive a confirmation mail with a confirmation link. But recently I get this error from the Supabase JS library: { \"code\": \"unexpected_failure\", \"message\": \"Error sending confirmation email\" }\n> \n> I tried several other email servers (Gmail, iCloud) but with no success. When I switch to the mail server provided by Supabase for testing purposes, the confirmation email has be sent.\n> \n> Thanks in advance for any bug fix or problem solution.\n\nAs I see fix for this is use resend and create custom auth instead of relying on supabase auth UI\nI don't think that they will fix that blurred UI in auth form and this sending email issue",
+          "created_at": "2025-11-26T09:11:43Z",
+          "url": "https://github.com/supabase/supabase/issues/38005#issuecomment-3580324966"
+        }
+      ],
+      "after_comments": [
+        {
+          "comment_id": 3697216521,
+          "user_login": "nicitaacom",
+          "user_id": "39565703",
+          "body": "> Hi all, We\u2019re going to close this one due to inactivity. Please feel free to reopen if you\u2019re still having issues here or open a new issue.\n\nPlease don't close this beause it's some activity here\nCheck message from @diehmension recently",
+          "created_at": "2025-12-29T18:33:43Z",
+          "url": "https://github.com/supabase/supabase/issues/38005#issuecomment-3697216521"
+        }
+      ]
+    },
+    {
+      "issue_number": "40037",
+      "user_id": "517923",
+      "username": "encima",
+      "before_comments": [
+        {
+          "comment_id": 3606408685,
+          "user_login": "encima",
+          "user_id": "517923",
+          "body": "@olirice lmk your thoughts and whether you think this is better as a guide in the docs rather than a blog post \ud83d\ude4f ",
+          "created_at": "2025-12-03T11:27:52Z",
+          "url": "https://github.com/supabase/supabase/pull/40037#issuecomment-3606408685"
+        }
+      ],
+      "after_comments": [
+        {
+          "comment_id": 3641180945,
+          "user_login": "encima",
+          "user_id": "517923",
+          "body": "> > @olirice lmk your thoughts and whether you think this is better as a guide in the docs rather than a blog post \ud83d\ude4f\r\n> \r\n> The upgrade steps are generic over migrating regular tables or hypertables to partitions. Do we need to call out dropping the TS extension specifically, or could it be a general \"move to pg_partman\" guide that we can link to for users making the pg15 -> pg17 upgrade?\r\n> \r\n> just thinking we could avoid the risk of it being interpreted as us being negative on TS\r\n\r\nGeneral guide is maybe better than a blog post as this is technical and can be linked from the dashboard.\r\nWill add a call out / notice to mention the Timescale and hypertable differentiators",
+          "created_at": "2025-12-11T10:06:04Z",
+          "url": "https://github.com/supabase/supabase/pull/40037#issuecomment-3641180945"
+        }
+      ]
+    },
+    {
+      "issue_number": "41078",
+      "user_id": "22655069",
+      "username": "Hallidayo",
+      "before_comments": [
+        {
+          "comment_id": 3613515428,
+          "user_login": "Hallidayo",
+          "user_id": "22655069",
+          "body": "Hi @anndydev - Seems like an issue with your project behind the scenes. Have you got contacted support with your project reference as they should be able to fix it for you.",
+          "created_at": "2025-12-04T17:44:32Z",
+          "url": "https://github.com/supabase/supabase/issues/41078#issuecomment-3613515428"
+        }
+      ],
+      "after_comments": [
+        {
+          "comment_id": 3696102552,
+          "user_login": "Hallidayo",
+          "user_id": "22655069",
+          "body": "Hi all, We\u2019re going to close this one due to inactivity. Please feel free to reopen if you\u2019re still having issues here or open a new issue. ",
+          "created_at": "2025-12-29T10:28:51Z",
+          "url": "https://github.com/supabase/supabase/issues/41078#issuecomment-3696102552"
+        }
+      ]
+    },
+    {
+      "issue_number": "41123",
+      "user_id": "105971119",
+      "username": "kallebysantos",
+      "before_comments": [
+        {
+          "comment_id": 3619108946,
+          "user_login": "kallebysantos",
+          "user_id": "105971119",
+          "body": "Hi @voltuer \ud83d\udc9a\nIts seems a bit confusing but your LSP is probably handling it wrong \ud83d\ude05\n\n**What happened?**\nThe `createServerClient()` has changed its signature and a override method was introduced, so there's actually 2 versions of this function:\n\n```ts\n// @deprecated Please specify `getAll` and `setAll` cookie methods ...\nexport declare function createServerClient({\n    cookieOptions?: CookieOptionsWithName,\n    cookies: CookieMethodsServerDeprecated, // <--- This one changed\n    cookieEncoding?: \"raw\" | \"base64url\"\n})\n\n// The new one:\nexport declare function createServerClient({\n    cookieOptions?: CookieOptionsWithName,\n    cookies: CookieMethodsServer, // <--- New type\n    cookieEncoding?: \"raw\" | \"base64url\",\n})\n```\n\n**How to fix?**\nYou need to make sure that your code is using the new version of `cookies` object:\n\n```diff\n  const supabase = createServerClient(\n    process.env.NEXT_PUBLIC_SUPABASE_URL!,\n    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,\n    {\n      cookies: {\n-        get(name) {\n+        getAll() {\n          return request.cookies.getAll();\n        },\n-       set(name) {\n+       setAll(cookiesToSet) {\n            // ...\n         }\n    }\n```\n\nTry to restart your IDE, as well clean your `node_modules` folder, maybe delete your `pnpm-lock.yaml` file too\n\n<details>\n<summary>Neovim</summary>\n\nhttps://github.com/user-attachments/assets/aa97e0f5-ca7b-4f36-9c53-b484ba5efa49\n\nlike you can see, all errors disappear after changing the `cookies` object as well the inline docs changed \n</details>",
+          "created_at": "2025-12-06T01:11:40Z",
+          "url": "https://github.com/supabase/supabase/issues/41123#issuecomment-3619108946"
+        }
+      ],
+      "after_comments": [
+        {
+          "comment_id": 3660962944,
+          "user_login": "kallebysantos",
+          "user_id": "105971119",
+          "body": "Hi @CoolOppo \ud83d\udc9a\nMay you check if your code is using the older method overload? Like I did suggest in my previous comment?",
+          "created_at": "2025-12-16T14:54:33Z",
+          "url": "https://github.com/supabase/supabase/issues/41123#issuecomment-3660962944"
+        }
+      ]
+    },
+    {
+      "issue_number": "41121",
+      "user_id": "56412611",
+      "username": "aantti",
+      "before_comments": [
+        {
+          "comment_id": 3620596869,
+          "user_login": "aantti",
+          "user_id": "56412611",
+          "body": "Thanks, @hi-jennie - can you possibly describe what kind of a setup you're addressing with this? Normally, this key has to be set to something else rather than a default placeholder password. Are you self-hosting? Developing a local version of Studio? Something else?",
+          "created_at": "2025-12-06T15:39:12Z",
+          "url": "https://github.com/supabase/supabase/pull/41121#issuecomment-3620596869"
+        }
+      ],
+      "after_comments": [
+        {
+          "comment_id": 3655188339,
+          "user_login": "aantti",
+          "user_id": "56412611",
+          "body": "Correct, but also - it's been added to `docker-compose.yml` when it was introduced with the MCP server related changes earlier in October:\r\n\r\nhttps://github.com/supabase/supabase/blob/bfe3ea06df7af0f145388ae8b885deaea43f7fce/docker/docker-compose.yml#L39\r\n\r\nhttps://github.com/supabase/supabase/blob/bfe3ea06df7af0f145388ae8b885deaea43f7fce/docker/.env.example#L14\r\n\r\nI've also included it to the recent changes to self-hosted guide:\r\n\r\nhttps://supabase.com/docs/guides/self-hosting/docker#configure-other-keys-and-important-urls\r\n\r\nI'm not too sure if the default `PG_META_CRYPTO_KEY` should also be added to the Studio dev environment, though. Will leave it for the frontend team to assess. Your proposed changes, @hi-jennie, seem to be about a local development / changes to Studio more so than when self-hosting with Docker Compose and pre-built images. If I'm missing something here, please let me know.\r\n\r\nCc @awaseem @ivasilov \r\n\r\nUpd: I think, you might be referring to the CLI/local-dev configuration, though, @hi-jennie ? CLI doesn't seem to configure `PG_META_CRYPTO_KEY` explicitly, but it's the same `SAMPLE_KEY` in both [postgres-meta code](https://github.com/supabase/postgres-meta/blob/185eac0e5dc74d21eec4675068ecaedaeecf7c77/src/server/constants.ts#L9) and Studio:\r\n\r\nhttps://github.com/supabase/supabase/blob/bfe3ea06df7af0f145388ae8b885deaea43f7fce/apps/studio/lib/api/self-hosted/constants.ts#L3\r\n\r\nThis doesn't seem very transparent, though. Cc @sweatybridge @avallete ",
+          "created_at": "2025-12-15T11:44:09Z",
+          "url": "https://github.com/supabase/supabase/pull/41121#issuecomment-3655188339"
+        }
+      ]
+    },
+    {
+      "issue_number": "41125",
+      "user_id": "161258564",
+      "username": "dylanatexe",
+      "before_comments": [
+        {
+          "comment_id": 3627285501,
+          "user_login": "dylanatexe",
+          "user_id": "161258564",
+          "body": "Hi @kallebysantos, do we have any updates for this bug?",
+          "created_at": "2025-12-08T14:48:00Z",
+          "url": "https://github.com/supabase/supabase/issues/41125#issuecomment-3627285501"
+        },
+        {
+          "comment_id": 3628556816,
+          "user_login": "dylanatexe",
+          "user_id": "161258564",
+          "body": "@kallebysantos the [docs](https://supabase.com/docs/reference/python/auth-updateuser) specify:\n\n``` \nBy default, email updates sends a confirmation link to both the user's current and new email. To only send a confirmation link to the user's new email, disable Secure email change in your project's [email auth provider settings](https://supabase.com/dashboard/project/_/auth/providers).\n```\n\nAlso, without the automatic confirmation, doesn't this allow any user in this flow to claim ownership of an email without any authentication of that email? This could mean that users can claim ownership of emails of existing users and prevent them from signing into their account.\n\nFwiw, when I was testing `supabase.auth.updateUser({})` locally initially I was seeing a confirmation email appear in Mailpit; however, that behaviour changed after the first few attempts and I've been unable to reproduce it since. Are we sure that the approach you detailed above is the new recommended approach, or has there been a bug introduced? ",
+          "created_at": "2025-12-08T18:51:26Z",
+          "url": "https://github.com/supabase/supabase/issues/41125#issuecomment-3628556816"
+        }
+      ],
+      "after_comments": [
+        {
+          "comment_id": 3637138782,
+          "user_login": "dylanatexe",
+          "user_id": "161258564",
+          "body": "Hi @kallebysantos, I see, thanks for the insight. \n\nI will try a solution similar to your suggestion however it does seem like this is more of a work-around rather than a long-term solution. It doesn't seem to make sense to upgrade an anonymous user to a email-authenticated user without verifying their claim of the email. \n\nLike you can see from this [video](https://github.com/orgs/supabase/discussions/29017#discussioncomment-10537861) here, it seems like the email confirmation behaviour was working before and has since changed which why it leads me to believe a bug was introduced. If you could please raise this up with the internal team, that would be great - thank you! ",
+          "created_at": "2025-12-10T13:39:03Z",
+          "url": "https://github.com/supabase/supabase/issues/41125#issuecomment-3637138782"
+        },
+        {
+          "comment_id": 3637965967,
+          "user_login": "dylanatexe",
+          "user_id": "161258564",
+          "body": "@kallebysantos I've tried the different combinations of `enable_confirmations` and `double_confirm_changes`, no luck there. It also seems like they handle different issues - `enable_confirmations` would mean that first-time users would need to confirm their email in addition to magic link, rather than just anonymous -> non-anonymous users? \n\nSame thing with `config.toml`. Also, is `config.toml` not just for local? ",
+          "created_at": "2025-12-10T16:36:40Z",
+          "url": "https://github.com/supabase/supabase/issues/41125#issuecomment-3637965967"
+        },
+        {
+          "comment_id": 3638345582,
+          "user_login": "dylanatexe",
+          "user_id": "161258564",
+          "body": "@kallebysantos it's the same issue as in your example repo - essentially that calling `supabase.auth.signInAnonymously()` followed by `supabase.auth.updateUser({ email: 'test@example.com' })` results in the user's email in the auth table to be automatically updated to the new email without any OTP verification. Also, these values are set immediately: `is_anonymous` = `false` and `confirmed_at` != `null`. \n\nWhat I would expect is for it to remain `\"is_anonymous\": false` and `confirmed_at: null` and for an email OTP to be sent to the email. After confirming, then those values would be updated accordingly. Does that make sense?\n\nLike I said above, I think that was the behaviour previously, which has since changed. I just want to flag this to the internal team so that they can fix it, or if this is the new intended behaviour (although doubtful), that they confirm it.",
+          "created_at": "2025-12-10T18:07:41Z",
+          "url": "https://github.com/supabase/supabase/issues/41125#issuecomment-3638345582"
+        },
+        {
+          "comment_id": 3646694389,
+          "user_login": "dylanatexe",
+          "user_id": "161258564",
+          "body": "thanks @silentworks  - it's for both local and cloud hosted! ",
+          "created_at": "2025-12-12T14:27:15Z",
+          "url": "https://github.com/supabase/supabase/issues/41125#issuecomment-3646694389"
+        }
+      ]
+    },
+    {
+      "issue_number": "41125",
+      "user_id": "105971119",
+      "username": "kallebysantos",
+      "before_comments": [
+        {
+          "comment_id": 3628429669,
+          "user_login": "kallebysantos",
+          "user_id": "105971119",
+          "body": "Hi @Dylan-AhTeck, sorry for my delay \ud83d\ude05\n\nI'd preparing a [project example](https://github.com/kallebysantos/testing.supabase.anon-sign-in) for you! \n\n> ... Call `supabase.auth.updateUser({ email: 'test@example.com' })` ...The email gets associated immediately without verification\n\nLooks a bit confusing because the [docs](https://supabase.com/docs/guides/auth/auth-anonymous#link-an-email--phone-identity) says:\n> \u2014 *You can use the [updateUser()](https://supabase.com/docs/reference/javascript/auth-updateuser) method to __link an email or phone__ identity to the anonymous user.*\n\nBut at the example there's a comment block that leads confusion:\n> \u2014 *verify the user's email by clicking on the email change link, or entering the 6-digit OTP sent to the email address*\n\nSo it leads an idea that email otp will be sent automatically but I think that you need to do it manually, by calling `signInWithOtp()` after update, like I'm doing [here](https://github.com/kallebysantos/testing.supabase.anon-sign-in/blob/f7a9230836cc691bb5b54ad13fd73ac2849549b8/src/www/components/sign-up-form.tsx#L54).\n\nThen if you're developing locally, you can access the mail box by opening the `Mailpit` at `http://127.0.0.1:54324` \u2014 This info can be found from `supabase status` command.\n\nSo after sign-in, the user should receive the verification email like expected\n\n<details>\n\n<img width=\"1222\" height=\"904\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/e70fdb4b-9ef4-4574-8df8-03783bc2bee1\" />\n\n<img width=\"1164\" height=\"881\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/1ab24489-e30c-4fcb-b0b0-6a88cdb78f6d\" />\n\n</details> \n\nThen you need to implement a [confirmation route](https://github.com/kallebysantos/testing.supabase.anon-sign-in/blob/f7a9230836cc691bb5b54ad13fd73ac2849549b8/src/www/app/auth/confirm/route.ts#L6) and change the link [from email template](https://github.com/kallebysantos/testing.supabase.anon-sign-in/blob/81dc7b57593a08507724cec7e2396c9eb0379f0d/supabase/templates/magic_link.html#L5) to point this route.\nSo after clicking on the email link, it will open your verification endpoint to refresh the user token session.\n\n<details>\n<summary>Full example</summary>\n\n1. anon user creating data\n<img width=\"2758\" height=\"1708\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/0515615a-a494-4c75-b9fa-ba116aa8dfb5\" />\n\n2. link to a persistent account\n\n<img width=\"1067\" height=\"902\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/6674cf4f-0862-4503-b578-eadb09dd9f4e\" />\n\n3. user confirms his email\n\n<img width=\"1919\" height=\"929\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/3e70837a-272f-4051-8664-363bb86d1133\" />\n\n4. the confirmation route refresh the user session\n\n<img width=\"1275\" height=\"957\" alt=\"Image\" src=\"https://github.com/user-attachments/assets/84d79530-4f77-4169-814e-4b7bb8288fcd\" />\n\n</details>",
+          "created_at": "2025-12-08T18:23:47Z",
+          "url": "https://github.com/supabase/supabase/issues/41125#issuecomment-3628429669"
+        },
+        {
+          "comment_id": 3628962036,
+          "user_login": "kallebysantos",
+          "user_id": "105971119",
+          "body": "> This could mean that users can claim ownership of emails of existing users and prevent them from signing into their account.\n\nNot really, like mentioned [here](https://supabase.com/docs/guides/auth/auth-anonymous#linking-an-anonymous-user-to-an-existing-account), if the email is already associated to another user an error will be returned. \nAt this scenario you need to sign in with this user first, the docs example uses password but you can `signInWithOtp()`while pass the current anon user id in the `emailRedirectTo`. \nThis way, after confirm the otp you can grab the anon id and reassign the data to an existent user.\n\n<details>\n<summary>Reassign data from anon user example</summary>\n\n```ts\n// following the example from my previous comments\n// sign-up-form.tsx\n\nconst userData = {\n  email: email,\n  full_name: fullName,\n};\n\nlet redirectUrl = process.env.NEXT_PUBLIC_SITE_URL;\n\nif (isAnonUser) {\n  const { error } = await supabase.auth.updateUser({\n    email,\n    data: userData\n  });\n\n  // email is already in use, so let's send the anon id to reassign data after otp verification\n  if (error) {\n     redirectUrl = `${process.env.NEXT_PUBLIC_SITE_URL}?a_id=${anonUser.id}`;\n  }\n}\n\nconst { error } = await supabase.auth.signInWithOtp({\n  email,\n  options: {\n    shouldCreateUser: !isAnonUser,\n    data: userData,\n    emailRedirectTo: redirectUrl,\n  },\n});\nif (error) throw error;\n\nrouter.push(\"/auth/sign-up-success\");\n```\n\n```ts\n// confirm/route.ts\n\nexport async function GET(request: NextRequest) {\n  // ... getting token, etc....\n  const next = new URL(searchParams.get(\"redirect_to\") ?? \"/\");\n\n  const { error } = await supabase.auth.verifyOtp({ ... });\n\n  // redirect the user to an error page with some instructions\n  if(error) {\n    redirect(`/auth/error?error=${error?.message}`);\n  }\n\n  // looking for anon user id to reassign data\n  const anonUserId = next.searchParams.get('a_id');\n  if (anonUserId) {\n    // Reassign entities tied to the anonymous user\n    // ....\n  }\n\n  // ...\n}\n```\n\n</details>\n\n> the approach you detailed above is the new recommended...\n\nNo, its a suggestion from myself, following the docs guidelines an past exp with Supabase auth flow \ud83d\ude0a\n\n> ...or has there been a bug introduced?\n\nNot really sure if its a bug or if emails are only sent when is about `email/password` changing  \u2014 These scenarios differs from  linking an anon sign-in to a persistent account.\nI'll ask internal team to make sure \ud83d\udc9a",
+          "created_at": "2025-12-08T20:53:53Z",
+          "url": "https://github.com/supabase/supabase/issues/41125#issuecomment-3628962036"
+        }
+      ],
+      "after_comments": [
+        {
+          "comment_id": 3637778805,
+          "user_login": "kallebysantos",
+          "user_id": "105971119",
+          "body": "Hi @Dylan-AhTeck \nMay you check this [enable_confirmations](https://supabase.com/docs/guides/local-development/cli/config#auth.email.enable_confirmations) config as well [double_confirm_changes](https://supabase.com/docs/guides/local-development/cli/config#auth.email.double_confirm_changes)? \n\nFrom the video you mentioned, @silentworks is using the current [config.toml](https://github.com/silentworks/supabase_anon_to_user/blob/dd0aec3344c5db78f92ed2a886587c74a5d1cc0c/supabase/config.toml#L73-L132), may you try to follow his configs on your project?\n\n",
+          "created_at": "2025-12-10T15:56:59Z",
+          "url": "https://github.com/supabase/supabase/issues/41125#issuecomment-3637778805"
+        },
+        {
+          "comment_id": 3638171089,
+          "user_login": "kallebysantos",
+          "user_id": "105971119",
+          "body": "Hey @Dylan-AhTeck\nCould you please send me an example repo which simulates your current code behaviour?",
+          "created_at": "2025-12-10T17:25:47Z",
+          "url": "https://github.com/supabase/supabase/issues/41125#issuecomment-3638171089"
+        }
+      ]
+    },
+    {
+      "issue_number": "39492",
+      "user_id": "42080",
+      "username": "ChrisChinchilla",
+      "before_comments": [
+        {
+          "comment_id": 3632708943,
+          "user_login": "ChrisChinchilla",
+          "user_id": "42080",
+          "body": "Apologies @nkbiradar looking at this now.",
+          "created_at": "2025-12-09T14:58:54Z",
+          "url": "https://github.com/supabase/supabase/pull/39492#issuecomment-3632708943"
+        },
+        {
+          "comment_id": 3632787298,
+          "user_login": "ChrisChinchilla",
+          "user_id": "42080",
+          "body": "@nkbiradar Can you give me permission to make changes to your branch or fix the formatting errors?",
+          "created_at": "2025-12-09T15:13:16Z",
+          "url": "https://github.com/supabase/supabase/pull/39492#issuecomment-3632787298"
+        }
+      ],
+      "after_comments": [
+        {
+          "comment_id": 3661028910,
+          "user_login": "ChrisChinchilla",
+          "user_id": "42080",
+          "body": "We had another contribution doing the same and fixed up various issues, so will close this one.",
+          "created_at": "2025-12-16T15:07:53Z",
+          "url": "https://github.com/supabase/supabase/pull/39492#issuecomment-3661028910"
+        }
+      ]
+    },
+    {
+      "issue_number": "39644",
+      "user_id": "22655069",
+      "username": "Hallidayo",
+      "before_comments": [
+        {
+          "comment_id": 3633971002,
+          "user_login": "Hallidayo",
+          "user_id": "22655069",
+          "body": "Hi @vbeffa - Sorry for the delay in getting back to you on this one. I am now not getting this issue anymore, could you confirm your side if you are still experiencing this issue? ",
+          "created_at": "2025-12-09T19:41:13Z",
+          "url": "https://github.com/supabase/supabase/issues/39644#issuecomment-3633971002"
+        }
+      ],
+      "after_comments": [
+        {
+          "comment_id": 3636638414,
+          "user_login": "Hallidayo",
+          "user_id": "22655069",
+          "body": "Hi @vbeffa - Thanks for the reply, I'll close this one but if you come back and have the issue again please let me know.",
+          "created_at": "2025-12-10T11:29:10Z",
+          "url": "https://github.com/supabase/supabase/issues/39644#issuecomment-3636638414"
+        }
+      ]
+    }
+  ]
+}
